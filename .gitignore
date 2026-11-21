@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# 本机服务器清单与凭据，绝不入库
+servers.json
+*.pem
+*.key
+.env
