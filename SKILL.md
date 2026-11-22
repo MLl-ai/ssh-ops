@@ -6,6 +6,12 @@ agent_created: true
 
 # SSH Ops
 
+## When to use (and when not to)
+
+Use this skill **only when the work actually involves a remote Linux/Unix server**: running a remote command, deploying or fetching a file, inspecting logs, restarting a service, or diagnosing a server problem. In a multi-skill workflow (e.g. project-manager / orchestrator), invoke it only when that stage has real server work — remote deployment, file transfer, or host inspection. Skipping it when there is no server involved is the correct decision. Do **not** call it just to make every skill in a pipeline "get used".
+
+Do not use it for local-machine commands, content writing, document editing, or anything that can be done on the current host without SSH.
+
 ## Overview
 
 This skill turns natural-language requests into safe, audited SSH operations against the user's remote servers. It provides a single Python engine (`scripts/ssh_ops.py`) that classifies command risk, refuses dangerous operations without exact confirmation, and logs every action. The agent's job is to translate the user's intent into engine calls and to gate high-risk actions behind explicit human approval.
